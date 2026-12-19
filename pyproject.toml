@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hdw-market-data"
+version = "0.2.0"
+description = "Research-oriented market-data orchestration, observation contracts and quality diagnostics."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "Hans De Weme"}]
+license-files = ["NOTICE.md"]
+dependencies = ["pandas", "numpy", "requests", "tzdata"]
+keywords = ["market-data", "ohlcv", "research", "cryptocurrency", "equities", "data-quality"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.optional-dependencies]
+archive = ["hdw-crypto-data>=0.5.0"]
+crypto = ["hdw-crypto-data>=0.7.0"]
+stocks = ["hdw-stock-data>=0.1.0"]
+dev = ["pytest>=8", "build", "twine"]
+
+[project.urls]
+Homepage = "https://code2trade.dev"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["hdw_market_data*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

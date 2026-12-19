@@ -1,0 +1,6 @@
+include README.md NOTICE.md HDW_MARKET_DATA_PUBLIC_API.md pyproject.toml
+include examples/offline_workflow.py examples/archive_integration.py
+include examples/backend_workflow.py
+include CHANGELOG.md
+include examples/comparative_workflow.py examples/rolling_workflow.py
+recursive-include tests *.py
